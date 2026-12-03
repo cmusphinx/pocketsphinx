@@ -42,6 +42,17 @@ Raspberry Pi OS, Ubuntu, etc), you can install them with:
         portaudio19-dev \
         sox
 
+On openSUSE, you can install them with:
+
+    sudo zypper install \
+        alsa-devel \
+        ffmpeg \
+        libportaudio2 \
+        libportaudiocpp0 \
+        libpulse-devel \
+        portaudio-devel \
+        sox
+
 To install the Python module in a virtual environment (replace
 `~/ve_pocketsphinx` with the virtual environment you wish to create),
 from the top level directory:

@@ -41,6 +41,10 @@ On Debian-like systems this can be achieved by installing the
 
     sudo apt-get install libportaudio2
 
+On openSUSE, install the `libportaudio2` package with:
+
+    sudo zypper install libportaudio2
+
 Usage
 -----
 
