@@ -31,6 +31,20 @@ The examples `simple.c` and `simple.py` read an entire audio file
 (only WAV files are supported) and recognize it as a single, possibly
 long, utterance.
 
+Forced alignment
+----------------
+
+Use `align.py` when you already know the words in a recording and want their
+start and end times in seconds. From this directory, try the bundled recording:
+
+    python align.py ../test/data/forever/input_2_16k.wav "feels like these days go on forever"
+
+Words are followed by their indented phones, as with `pocketsphinx -phone_align
+yes align`. Add `--states` to include the acoustic model states within each
+phone (`-state_align yes`). The example uses the bundled English model and
+takes a mono, 16-bit PCM WAV at 16 kHz. Supply the transcript as
+space-separated words from the model's dictionary.
+
 Segmentation
 ------------
 
