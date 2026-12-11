@@ -38,6 +38,7 @@ API Documentation
 -----------------
 
 .. toctree::
+   migration
    pocketsphinx
    config_params
 
