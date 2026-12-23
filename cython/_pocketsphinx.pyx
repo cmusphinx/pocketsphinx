@@ -1979,12 +1979,15 @@ cdef class Endpointer:
         cdef Py_ssize_t n_samples = len(cframe) // 2
         cdef const short *outbuf
         cdef size_t out_n_samples
+        cdef short empty_sample = 0
+        cdef const short *samples = &empty_sample
         if len(cframe) > self.frame_bytes:
             raise IndexError("Frame size must be %d bytes or less" % self.frame_bytes)
-        outbuf = ps_endpointer_end_stream(self._ep,
-                                          <const short *>&cframe[0],
-                                          n_samples,
-                                          &out_n_samples)
+        # Flushing a frame-aligned stream passes no samples.
+        if len(cframe):
+            samples = <const short *>&cframe[0]
+        outbuf = ps_endpointer_end_stream(self._ep, samples,
+                                          n_samples, &out_n_samples)
         if outbuf == NULL:
             return None
         return (<const unsigned char *>&outbuf[0])[:out_n_samples * 2]
