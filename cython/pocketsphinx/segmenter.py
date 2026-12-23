@@ -70,9 +70,9 @@ class Segmenter(Endpointer):
         idx = 0
         while True:
             frame = stream.read(self.frame_bytes)
-            if len(frame) == 0:
+            if not frame and not self.in_speech:
                 break
-            elif len(frame) < self.frame_bytes:
+            if len(frame) < self.frame_bytes:
                 speech = self.end_stream(frame)
             else:
                 speech = self.process(frame)
@@ -86,3 +86,5 @@ class Segmenter(Endpointer):
                     )
                     del self.speech_frames[:]
                     idx += 1
+            if not frame:
+                break
