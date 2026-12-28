@@ -24,6 +24,7 @@ set(TESTS
   test_fwdtree_bestpath
   test_fwdtree
   test_init
+  test_init_bad_config
   test_jsgf
   test_keyphrase
   test_lattice
