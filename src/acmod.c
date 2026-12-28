@@ -62,6 +62,20 @@ static int
 acmod_init_am(acmod_t *acmod)
 {
     char const *mdeffn, *tmatfn, *mllrfn, *hmmdir;
+    long ds_ratio, pl_window;
+
+    /* GMM computation divides by the downsampling ratio (an int16) and
+     * by the number of past frames tracked (pl_window + 2). */
+    ds_ratio = ps_config_int(acmod->config, "ds");
+    if (ds_ratio < 1 || ds_ratio > 32767) {
+        E_ERROR("ds must be between 1 and 32767, not %ld\n", ds_ratio);
+        return -1;
+    }
+    pl_window = ps_config_int(acmod->config, "pl_window");
+    if (pl_window < -1) {
+        E_ERROR("pl_window is out of range: %ld\n", pl_window);
+        return -1;
+    }
 
     /* Read model definition. */
     if ((mdeffn = ps_config_str(acmod->config, "mdef")) == NULL) {
